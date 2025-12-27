@@ -1,0 +1,971 @@
+/* ============================================
+   GENERAL STYLES
+   ============================================ */
+:root {
+    --primary-color: #0066cc;
+    --secondary-color: #004999;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --font-family: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    background-color: #fff;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    opacity: 0.8;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ============================================
+   NAVBAR - FULLY RESPONSIVE (ALL DEVICES)
+   ============================================ */
+.navbar {
+    padding: 0.75rem 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+/* Sticky navbar enhancement */
+.navbar.sticky-top {
+    z-index: 1030;
+}
+
+/* Brand/Logo */
+.navbar-brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary-color) !important;
+    padding: 0.5rem 0;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand img {
+    transition: transform 0.3s ease;
+    max-height: 40px;
+}
+
+.navbar-brand:hover img {
+    transform: scale(1.05);
+}
+
+/* Toggle button for mobile & tablet */
+.navbar-toggler {
+    padding: 0.5rem 0.75rem;
+    font-size: 1.25rem;
+    border: 2px solid rgba(0,102,204,0.3) !important;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.navbar-toggler:hover {
+    background-color: rgba(0,102,204,0.1);
+    border-color: var(--primary-color) !important;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0,102,204,0.25);
+}
+
+.navbar-toggler-icon {
+    width: 1.5em;
+    height: 1.5em;
+}
+
+/* Navigation Links - Base Styles */
+.navbar-nav {
+    gap: 0.5rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    padding: 0.6rem 1rem !important;
+    transition: all 0.3s ease;
+    position: relative;
+    border-radius: 5px;
+    color: #333 !important;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.nav-link i {
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.nav-link span {
+    display: inline-block;
+}
+
+.nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+.nav-link:hover i {
+    transform: scale(1.1);
+}
+
+/* ============================================
+   DESKTOP VIEW (1200px and above)
+   ============================================ */
+@media (min-width: 1200px) {
+    .nav-link {
+        background-color: transparent !important;
+        color: #333 !important;
+        padding: 0.6rem 1.2rem !important;
+    }
+    
+    .nav-link.active {
+        background-color: transparent !important;
+        color: var(--primary-color) !important;
+    }
+    
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 3px;
+        background-color: var(--primary-color);
+        border-radius: 2px;
+        transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+        width: 70%;
+    }
+    
+    .navbar-nav {
+        gap: 0.25rem;
+    }
+}
+
+/* ============================================
+   LAPTOP VIEW (992px - 1199px)
+   ============================================ */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    .navbar-brand img {
+        max-height: 38px;
+    }
+    
+    .nav-link {
+        background-color: transparent !important;
+        color: #333 !important;
+        padding: 0.6rem 0.85rem !important;
+        font-size: 0.95rem;
+    }
+    
+    .nav-link i {
+        font-size: 0.95rem;
+    }
+    
+    .nav-link.active {
+        background-color: transparent !important;
+        color: var(--primary-color) !important;
+    }
+    
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 3px;
+        background-color: var(--primary-color);
+        border-radius: 2px;
+        transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+        width: 70%;
+    }
+    
+    .navbar-nav {
+        gap: 0.15rem;
+    }
+}
+
+/* ============================================
+   TABLET VIEW (768px - 991px) - FIXED!
+   ============================================ */
+@media (min-width: 768px) and (max-width: 991px) {
+    .navbar {
+        padding: 0.65rem 0;
+    }
+    
+    .navbar-brand {
+        font-size: 1.15rem;
+    }
+    
+    .navbar-brand img {
+        max-height: 36px;
+    }
+    
+    /* Collapsed menu styling for tablet */
+    .navbar-collapse {
+        margin-top: 1rem;
+        padding: 1rem;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        border: 1px solid rgba(0,102,204,0.1);
+    }
+    
+    .navbar-nav {
+        gap: 0.4rem;
+    }
+    
+    .nav-link {
+        padding: 0.7rem 1rem !important;
+        border-radius: 6px;
+        margin: 0.2rem 0;
+        font-size: 0.95rem;
+        background-color: #fff !important;
+    }
+    
+    .nav-link:hover {
+        background-color: rgba(0,102,204,0.08) !important;
+        color: var(--primary-color) !important;
+        transform: translateX(5px);
+    }
+    
+    .nav-link.active {
+        background-color: var(--primary-color) !important;
+        color: #fff !important;
+    }
+    
+    .nav-link.active i {
+        color: #fff !important;
+    }
+    
+    .nav-link i {
+        font-size: 0.95rem;
+        margin-right: 0.5rem;
+    }
+}
+
+/* ============================================
+   MOBILE VIEW (576px - 767px)
+   ============================================ */
+@media (min-width: 576px) and (max-width: 767px) {
+    .navbar {
+        padding: 0.6rem 0;
+    }
+    
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+    
+    .navbar-brand img {
+        max-height: 35px;
+    }
+    
+    .navbar-collapse {
+        margin-top: 1rem;
+        padding: 1rem;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+    }
+    
+    .navbar-nav {
+        gap: 0.4rem;
+    }
+    
+    .nav-link {
+        padding: 0.75rem 1rem !important;
+        border-radius: 8px;
+        margin: 0.25rem 0;
+        font-size: 0.95rem;
+        background-color: #fff !important;
+    }
+    
+    .nav-link:hover {
+        background-color: rgba(0,102,204,0.1) !important;
+        color: var(--primary-color) !important;
+        transform: translateX(5px);
+    }
+    
+    .nav-link.active {
+        background-color: var(--primary-color) !important;
+        color: #fff !important;
+    }
+    
+    .nav-link.active i {
+        color: #fff !important;
+    }
+}
+
+/* ============================================
+   SMALL MOBILE (400px - 575px)
+   ============================================ */
+@media (min-width: 400px) and (max-width: 575px) {
+    .navbar {
+        padding: 0.5rem 0;
+    }
+    
+    .navbar-brand {
+        font-size: 1.05rem;
+    }
+    
+    .navbar-brand img {
+        max-height: 32px;
+    }
+    
+    .navbar-toggler {
+        padding: 0.4rem 0.65rem;
+        font-size: 1.15rem;
+    }
+    
+    .navbar-collapse {
+        margin-top: 0.85rem;
+        padding: 0.85rem;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+    }
+    
+    .navbar-nav {
+        gap: 0.35rem;
+    }
+    
+    .nav-link {
+        font-size: 0.92rem;
+        padding: 0.7rem 0.9rem !important;
+        background-color: #fff !important;
+    }
+    
+    .nav-link:hover {
+        background-color: rgba(0,102,204,0.1) !important;
+        color: var(--primary-color) !important;
+        transform: translateX(5px);
+    }
+    
+    .nav-link.active {
+        background-color: var(--primary-color) !important;
+        color: #fff !important;
+    }
+    
+    .nav-link i {
+        font-size: 0.9rem;
+    }
+}
+
+/* ============================================
+   EXTRA SMALL MOBILE (below 400px)
+   ============================================ */
+@media (max-width: 399px) {
+    .navbar {
+        padding: 0.5rem 0;
+    }
+    
+    .navbar-brand span {
+        font-size: 0.95rem !important;
+    }
+    
+    .navbar-brand img {
+        max-height: 30px;
+    }
+    
+    .navbar-toggler {
+        padding: 0.35rem 0.6rem;
+        font-size: 1.1rem;
+    }
+    
+    .navbar-collapse {
+        margin-top: 0.75rem;
+        padding: 0.75rem;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+    }
+    
+    .navbar-nav {
+        gap: 0.3rem;
+    }
+    
+    .nav-link {
+        font-size: 0.9rem;
+        padding: 0.65rem 0.85rem !important;
+        background-color: #fff !important;
+    }
+    
+    .nav-link:hover {
+        background-color: rgba(0,102,204,0.1) !important;
+        color: var(--primary-color) !important;
+        transform: translateX(5px);
+    }
+    
+    .nav-link.active {
+        background-color: var(--primary-color) !important;
+        color: #fff !important;
+    }
+    
+    .nav-link i {
+        font-size: 0.85rem;
+    }
+}
+
+/* ============================================
+   LANDSCAPE MOBILE (height < 500px)
+   ============================================ */
+@media (max-height: 500px) and (orientation: landscape) {
+    .navbar {
+        padding: 0.4rem 0;
+    }
+    
+    .navbar-brand img {
+        max-height: 28px;
+    }
+    
+    .navbar-collapse {
+        margin-top: 0.5rem;
+        padding: 0.5rem;
+    }
+    
+    .nav-link {
+        padding: 0.5rem 0.75rem !important;
+        font-size: 0.85rem;
+    }
+    
+    .nav-link i {
+        font-size: 0.85rem;
+    }
+}
+
+/* ============================================
+   NAVBAR SCROLL EFFECT
+   ============================================ */
+.navbar.scrolled {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+@media (min-width: 768px) {
+    .navbar.scrolled {
+        padding: 0.5rem 0;
+    }
+}
+
+/* ============================================
+   FIX FOR iOS SAFARI
+   ============================================ */
+@supports (-webkit-touch-callout: none) {
+    .navbar-toggler {
+        -webkit-tap-highlight-color: transparent;
+    }
+    
+    .nav-link {
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+/* ============================================
+   CONTAINER ADJUSTMENTS FOR TABLET
+   ============================================ */
+@media (min-width: 768px) and (max-width: 991px) {
+    .container {
+        max-width: 720px;
+    }
+    
+    .navbar .container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+}
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="rgba(255,255,255,0.1)"></path></svg>') no-repeat bottom;
+    background-size: cover;
+    opacity: 0.1;
+}
+
+.hero-section .display-4 {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ============================================
+   CARDS & HOVER EFFECTS
+   ============================================ */
+.card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.hover-shadow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+}
+
+.transition {
+    transition: all 0.3s ease;
+}
+
+.service-icon i {
+    transition: all 0.3s ease;
+}
+
+.card:hover .service-icon i {
+    transform: scale(1.1);
+    color: var(--secondary-color) !important;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+    font-weight: 500;
+    padding: 0.6rem 1.5rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,102,204,0.3);
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-light:hover {
+    background-color: #e2e6ea;
+    transform: translateY(-2px);
+}
+
+.btn-lg {
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+}
+
+/* ============================================
+   PAGE HEADER
+   ============================================ */
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" fill="rgba(255,255,255,0.1)"></path></svg>') no-repeat bottom;
+    background-size: cover;
+}
+
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 1rem;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(255,255,255,0.7);
+}
+
+/* ============================================
+   SERVICES SECTION
+   ============================================ */
+.services-section {
+    background-color: #fff;
+}
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(0,102,204,0.1) 0%, rgba(0,73,153,0.1) 100%);
+    transition: all 0.3s ease;
+}
+
+.card:hover .service-icon {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+}
+
+.card:hover .service-icon i {
+    color: white !important;
+}
+
+/* ============================================
+   RESOURCES SECTION
+   ============================================ */
+.resources-section {
+    background-color: var(--light-color);
+}
+
+.list-group-item {
+    border: none;
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.list-group-item:hover {
+    background-color: rgba(0,102,204,0.05);
+    border-left-color: var(--primary-color);
+    padding-left: 1.5rem;
+}
+
+.list-group-item.active {
+    background-color: var(--primary-color);
+    border-left-color: var(--secondary-color);
+}
+
+/* ============================================
+   FEATURE BOX
+   ============================================ */
+.feature-box {
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+.feature-box:hover {
+    background-color: rgba(0,102,204,0.05);
+    transform: translateY(-5px);
+}
+
+.feature-box i {
+    transition: all 0.3s ease;
+}
+
+.feature-box:hover i {
+    transform: scale(1.1);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+    background-color: var(--dark-color);
+    margin-top: auto;
+}
+
+.footer a {
+    color: rgba(255,255,255,0.7);
+    transition: all 0.3s ease;
+}
+
+.footer a:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+.footer .fab {
+    transition: all 0.3s ease;
+}
+
+.footer .fab:hover {
+    transform: scale(1.2);
+}
+
+/* ============================================
+   CONTACT FORM
+   ============================================ */
+.form-control, .form-select {
+    border: 2px solid #e0e0e0;
+    padding: 0.75rem 1rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0,102,204,0.25);
+}
+
+.form-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+/* ============================================
+   ALERTS
+   ============================================ */
+.alert {
+    border: none;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+/* ============================================
+   CTA SECTION
+   ============================================ */
+.cta-section {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+}
+
+.cta-section::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -5%;
+    width: 400px;
+    height: 400px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fadeInUp {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .display-5 {
+        font-size: 1.75rem;
+    }
+    
+    .lead {
+        font-size: 1rem;
+    }
+    
+    .hero-section {
+        padding: 3rem 0 !important;
+    }
+    
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    .btn-lg {
+        padding: 0.6rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+.text-white-50 {
+    color: rgba(255,255,255,0.5) !important;
+}
+
+.bg-white-50 {
+    background-color: rgba(255,255,255,0.5) !important;
+}
+
+.shadow-sm {
+    box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075) !important;
+}
+
+.rounded {
+    border-radius: 10px !important;
+}
+
+.opacity-75 {
+    opacity: 0.75;
+}
+
+/* ============================================
+   LOADING SPINNER (Optional)
+   ============================================ */
+.spinner {
+    border: 3px solid rgba(0,0,0,0.1);
+    border-left-color: var(--primary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+/* ========================================
+   FLOATING WHATSAPP BUTTON
+======================================== */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25D366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    animation: pulse 2s infinite;
+}
+
+.whatsapp-float:hover {
+    background-color: #128C7E;
+    color: #FFF;
+    transform: scale(1.1);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+    animation: none;
+}
+
+.whatsapp-float i {
+    margin-top: 3px;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 25px;
+    }
+}
+
+/* Print - hide WhatsApp button */
+@media print {
+    .whatsapp-float {
+        display: none !important;
+    }
+}

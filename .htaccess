@@ -1,0 +1,36 @@
+# Disable Directory Browsing
+Options -Indexes
+
+# Protect Config Files
+<Files "config.php">
+    Require all denied
+</Files>
+
+<Files "database.php">
+    Require all denied
+</Files>
+
+<Files "functions.php">
+    Require all denied
+</Files>
+
+# Protect .htaccess
+<Files ".htaccess">
+    Require all denied
+</Files>
+
+# Block Access to Log Files
+<FilesMatch "\.(log|sql)$">
+    Require all denied
+</FilesMatch>
+
+# PHP Settings (if allowed by server)
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 20M
+    php_value post_max_size 25M
+    php_value max_execution_time 300
+</IfModule>
+
+# Custom Error Pages (optional - comment out if causing issues)
+# ErrorDocument 404 /404.php
+# ErrorDocument 403 /403.php
